@@ -1,0 +1,15 @@
+{
+  "name": "Bambu Filament Finder v5",
+  "short_name": "Filament Finder v5",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f4f6",
+  "theme_color": "#00AE42",
+  "icons": [
+    {
+      "src": "bambu_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
