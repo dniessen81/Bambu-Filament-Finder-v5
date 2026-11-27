@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bambu Filament Finder v5</title>
+
+    <!-- Web-App / Home Screen Konfiguration -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Bambu Filament Finder v5">
+    <meta name="application-name" content="Bambu Filament Finder v5">
+    <meta name="theme-color" content="#00AE42">
+
+    <!-- Dynamische PNG-Icons & Web-App-Manifest für Android/Chrome & iOS/Safari -->
+    <link rel="icon" type="image/png" href="bambu_icon_512.png">
+<link rel="apple-touch-icon" href="bambu_icon_512.png">
+<link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/jpeg;base64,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">
+    <style>
+        :root {
+            --bg: #f4f4f6;
+            --card-bg: #ffffff;
+            --text: #222222;
+            --sub-text: #666666;
+            --border: #dddddd;
+            --spec-bg: #f8f9fa;
+            --accent: #00AE42;
+            --header-border: #e0e0e0;
+        }
+        body.dark {
+            --bg: #121316;
+            --card-bg: #1e2025;
+            --text: #f0f0f2;
+            --sub-text: #a0a4ab;
+            --border: #32363f;
+            --spec-bg: #262930;
+            --accent: #00c84d;
+            --header-border: #2a2d35;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            margin: 0;
+            padding: 16px;
+            color: var(--text);
+            transition: background 0.2s, color 0.2s;
+        }
+        .header {
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            padding-bottom: 12px;
+            z-index: 10;
+            border-bottom: 1px solid var(--header-border);
+            margin-bottom: 12px;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: 20px;
+            color: var(--accent);
+            margin: 0;
+        }
+        .icon-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 9px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+        .controls {
+            display: flex;
+            gap: 8px;
+            flex-direction: column;
+        }
+        input, select {
+            width: 100%;
+            padding: 11px;
+            font-size: 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-sizing: border-box;
+            background: var(--card-bg);
+            color: var(--text);
+        }
+        input:focus, select:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            border: 1px solid var(--border);
+        }
+        .swatch {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .multi-swatch {
+            background: linear-gradient(135deg, #ff6a13, #f5547c, #5687e6, #00ae42);
+        }
+        .info {
+            flex-grow: 1;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+        .sub {
+            font-size: 12px;
+            color: var(--sub-text);
+            margin-bottom: 6px;
+        }
+        .stock-btn {
+            background: var(--spec-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .stock-btn.owned {
+            background: #e6f7ed;
+            color: #008a34;
+            border-color: #00AE42;
+        }
+        body.dark .stock-btn.owned {
+            background: #133922;
+            color: #4ade80;
+            border-color: #00c84d;
+        }
+        .specs {
+            font-size: 13px;
+            line-height: 1.45;
+            background: var(--spec-bg);
+            padding: 8px;
+            border-radius: 8px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 6px;
+            margin-right: 4px;
+        }
+        .ams-ok { background: #e6f7ed; color: #008a34; }
+        body.dark .ams-ok { background: #133922; color: #4ade80; }
+        .ams-no { background: #fde8e8; color: #d93025; }
+        body.dark .ams-no { background: #3b1818; color: #f87171; }
+        .hardened { background: #fff4e5; color: #b25e09; }
+        body.dark .hardened { background: #3b2810; color: #fbbf24; }
+        .empty-state {
+            text-align: center;
+            padding: 40px 16px;
+            color: var(--sub-text);
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="top-bar">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <img src="bambu_icon_512.png" alt="Bambu Lab Icon" style="width: 32px; height: 32px; border-radius: 8px; object-fit: cover;">
+                <h1>Bambu Lab Filamente</h1>
+            </div>
+            <button class="icon-btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+        </div>
+        <div class="tabs">
+            <button class="tab-btn active" id="tabAll" onclick="setTab('all')">Alle (<span id="countAll">241</span>)</button>
+            <button class="tab-btn" id="tabStock" onclick="setTab('stock')">Mein Bestand (<span id="countStock">0</span>)</button>
+        </div>
+        <div class="controls">
+            <select id="typeFilter" onchange="filterFilaments()">
+                <option value="">Alle Materialtypen anzeigen</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="Suche nach Farbe, SKU oder Material..." onkeyup="filterFilaments()">
+        </div>
+    </div>
+    
+    <div id="results"></div>
+
+    <script>
+        const specsMap = {
+            "PLA Basic": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Lite": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Pure": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Matte": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Tough+": { nozzle: "210-240 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Silk": { nozzle: "210-240 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Silk+": { nozzle: "210-240 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Silk Multi": { nozzle: "210-240 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Gradient": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Metal": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Sparkle": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Galaxy": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Marble": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Wood": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: true },
+            "PLA Translucent": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Glow": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: true },
+            "PLA Aero": { nozzle: "220-260 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA Palette": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA CMYK Litho": { nozzle: "190-230 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: false },
+            "PLA-CF": { nozzle: "210-240 °C", bed: "35-45 °C", dry: "50 °C / 8 h", ams: true, hard: true },
+            "PETG Basic": { nozzle: "240-270 °C", bed: "65-75 °C", dry: "65 °C / 8 h", ams: true, hard: false },
+            "PETG HF": { nozzle: "230-260 °C", bed: "65-75 °C", dry: "65 °C / 8 h", ams: true, hard: false },
+            "PETG Matte": { nozzle: "230-260 °C", bed: "65-75 °C", dry: "65 °C / 8 h", ams: true, hard: false },
+            "PETG Translucent": { nozzle: "230-260 °C", bed: "65-75 °C", dry: "65 °C / 8 h", ams: true, hard: false },
+            "PETG-CF": { nozzle: "240-270 °C", bed: "65-75 °C", dry: "65 °C / 8 h", ams: true, hard: true },
+            "ABS Basic": { nozzle: "240-270 °C", bed: "80-100 °C", dry: "80 °C / 8 h", ams: true, hard: false },
+            "ABS-GF": { nozzle: "240-270 °C", bed: "80-100 °C", dry: "80 °C / 8 h", ams: true, hard: true },
+            "ASA Basic": { nozzle: "240-270 °C", bed: "80-100 °C", dry: "80 °C / 8 h", ams: true, hard: false },
+            "ASA Aero": { nozzle: "240-280 °C", bed: "80-100 °C", dry: "80 °C / 8 h", ams: true, hard: false },
+            "ASA-CF": { nozzle: "250-280 °C", bed: "80-100 °C", dry: "80 °C / 8 h", ams: true, hard: true },
+            "TPU for AMS": { nozzle: "220-240 °C", bed: "30-35 °C", dry: "70 °C / 8 h", ams: true, hard: false },
+            "TPU 95A HF": { nozzle: "220-240 °C", bed: "30-35 °C", dry: "70 °C / 8 h", ams: false, hard: false },
+            "TPU 90A": { nozzle: "220-240 °C", bed: "30-35 °C", dry: "70 °C / 8 h", ams: false, hard: false },
+            "TPU 85A": { nozzle: "220-240 °C", bed: "30-35 °C", dry: "70 °C / 8 h", ams: false, hard: false },
+            "TPU 75A": { nozzle: "220-240 °C", bed: "30-35 °C", dry: "70 °C / 8 h", ams: false, hard: false },
+            "PC Basic": { nozzle: "260-280 °C", bed: "90-110 °C", dry: "80 °C / 8 h", ams: true, hard: false },
+            "PC FR": { nozzle: "260-280 °C", bed: "90-110 °C", dry: "80 °C / 8 h", ams: true, hard: false },
+            "PET-CF": { nozzle: "260-290 °C", bed: "80-100 °C", dry: "80 °C / 12 h", ams: true, hard: true },
+            "PAHT-CF": { nozzle: "260-290 °C", bed: "80-100 °C", dry: "80 °C / 12 h", ams: true, hard: true },
+            "PA6-CF": { nozzle: "260-290 °C", bed: "80-100 °C", dry: "80 °C / 12 h", ams: true, hard: true },
+            "PA6-GF": { nozzle: "260-290 °C", bed: "80-100 °C", dry: "80 °C / 12 h", ams: true, hard: true },
+            "PPA-CF": { nozzle: "280-310 °C", bed: "100-110 °C", dry: "100 °C / 12 h", ams: false, hard: true },
+            "PPS-CF": { nozzle: "310-340 °C", bed: "100-120 °C", dry: "100 °C / 12 h", ams: false, hard: true },
+            "Support for PLA": { nozzle: "190-220 °C", bed: "35-45 °C", dry: "55 °C / 8 h", ams: true, hard: false },
+            "Support PLA/PETG": { nozzle: "210-250 °C", bed: "45-70 °C", dry: "65 °C / 8 h", ams: true, hard: false },
+            "Support for ABS": { nozzle: "240-270 °C", bed: "80-100 °C", dry: "80 °C / 8 h", ams: true, hard: false },
+            "Support PA/PET": { nozzle: "260-290 °C", bed: "80-100 °C", dry: "80 °C / 12 h", ams: true, hard: false },
+            "PVA Support": { nozzle: "190-220 °C", bed: "35-45 °C", dry: "55 °C / 8 h", ams: true, hard: false },
+            "BVOH Support": { nozzle: "190-220 °C", bed: "35-45 °C", dry: "55 °C / 8 h", ams: true, hard: false }
+        };
+
+        const rawData = [
+            ["PLA Basic", "Jade White", "#FFFFFF", "10100"],
+            ["PLA Basic", "Beige", "#F7E6DE", "10201"],
+            ["PLA Basic", "Light Gray", "#D1D3D5", "10104"],
+            ["PLA Basic", "Silver", "#A6A9AA", "10102"],
+            ["PLA Basic", "Gray", "#8E9089", "10103"],
+            ["PLA Basic", "Dark Gray", "#545454", "10105"],
+            ["PLA Basic", "Black", "#000000", "10101"],
+            ["PLA Basic", "Red", "#C12E1F", "10200"],
+            ["PLA Basic", "Maroon Red", "#9D2235", "10204"],
+            ["PLA Basic", "Magenta", "#EC008C", "10202"],
+            ["PLA Basic", "Hot Pink", "#F5547C", "10205"],
+            ["PLA Basic", "Pink", "#F55A74", "10203"],
+            ["PLA Basic", "Orange", "#FF6A13", "10300"],
+            ["PLA Basic", "Pumpkin Orange", "#FF9016", "10301"],
+            ["PLA Basic", "Sunflower Yellow", "#FEC600", "10402"],
+            ["PLA Basic", "Yellow", "#F4EE2A", "10400"],
+            ["PLA Basic", "Gold", "#E4BD68", "10401"],
+            ["PLA Basic", "Bright Green", "#BECF00", "10503"],
+            ["PLA Basic", "Bambu Green", "#00AE42", "10501"],
+            ["PLA Basic", "Mistletoe Green", "#3F8E43", "10502"],
+            ["PLA Basic", "Turquoise", "#00B1B7", "10605"],
+            ["PLA Basic", "Cyan", "#0086D6", "10601"],
+            ["PLA Basic", "Sky Blue", "#56B7E6", "10603"],
+            ["PLA Basic", "Blue", "#0A2989", "10600"],
+            ["PLA Basic", "Cobalt Blue", "#0056B8", "10604"],
+            ["PLA Basic", "Indigo Purple", "#482960", "10701"],
+            ["PLA Basic", "Purple", "#5E43B7", "10700"],
+            ["PLA Basic", "Blue Grey", "#5B6579", "10602"],
+            ["PLA Basic", "Brown", "#9D432C", "10800"],
+            ["PLA Basic", "Cocoa Brown", "#6F5034", "10801"],
+            ["PLA Basic", "Bronze", "#847D48", "10802"],
+            ["PLA Lite", "White", "#FFFFFF", "18100"],
+            ["PLA Lite", "Black", "#1A1A1A", "18101"],
+            ["PLA Lite", "Gray", "#8C8E90", "18102"],
+            ["PLA Lite", "Red", "#C82823", "18200"],
+            ["PLA Lite", "Yellow", "#F6D417", "18400"],
+            ["PLA Lite", "Blue", "#184F9C", "18600"],
+            ["PLA Pure", "Pure White", "#FFFFFF", "17100"],
+            ["PLA Pure", "Absolute Black", "#000000", "17101"],
+            ["PLA Pure", "Milky Pink", "#F7CED7", "17200"],
+            ["PLA Pure", "Apricot", "#FFB673", "17300"],
+            ["PLA Pure", "Baby Blue", "#A4DBEB", "17600"],
+            ["PLA Matte", "Ivory White", "#FFFFFF", "11100"],
+            ["PLA Matte", "Bone White", "#CBC6B8", "11103"],
+            ["PLA Matte", "Ash Gray", "#9B9EA0", "11102"],
+            ["PLA Matte", "Nardo Gray", "#757575", "11104"],
+            ["PLA Matte", "Charcoal", "#000000", "11101"],
+            ["PLA Matte", "Sakura Pink", "#E8AFCF", "11201"],
+            ["PLA Matte", "Plum", "#950051", "11204"],
+            ["PLA Matte", "Scarlet Red", "#DE4343", "11200"],
+            ["PLA Matte", "Dark Red", "#BB3D43", "11202"],
+            ["PLA Matte", "Mandarin Orange", "#F99963", "11300"],
+            ["PLA Matte", "Lemon Yellow", "#F7D959", "11400"],
+            ["PLA Matte", "Apple Green", "#C2E189", "11502"],
+            ["PLA Matte", "Grass Green", "#61C680", "11500"],
+            ["PLA Matte", "Dark Green", "#68724D", "11501"],
+            ["PLA Matte", "Ice Blue", "#A3D8E1", "11601"],
+            ["PLA Matte", "Sky Blue", "#56B7E6", "11603"],
+            ["PLA Matte", "Marine Blue", "#0078BF", "11600"],
+            ["PLA Matte", "Dark Blue", "#042F56", "11602"],
+            ["PLA Matte", "Lilac Purple", "#AE96D4", "11700"],
+            ["PLA Matte", "Latte Brown", "#D3B7A7", "11800"],
+            ["PLA Matte", "Caramel", "#AE835B", "11803"],
+            ["PLA Matte", "Terracotta", "#B15533", "11802"],
+            ["PLA Matte", "Desert Tan", "#E8DBB7", "11401"],
+            ["PLA Matte", "Dark Brown", "#7D6556", "11801"],
+            ["PLA Matte", "Dark Chocolate", "#4D3324", "11804"],
+            ["PLA Tough+", "White", "#F4F5F0", "12100"],
+            ["PLA Tough+", "Black", "#1C1C1E", "12101"],
+            ["PLA Tough+", "Gray", "#7E8286", "12102"],
+            ["PLA Tough+", "Cyan", "#0095D9", "12600"],
+            ["PLA Tough+", "Orange", "#FF6B1A", "12300"],
+            ["PLA Tough+", "Yellow", "#F4C815", "12400"],
+            ["PLA Silk", "White", "#F6F6F6", "13104"],
+            ["PLA Silk", "Silver", "#C8CACA", "13103"],
+            ["PLA Silk", "Gold", "#F4A925", "13400"],
+            ["PLA Silk", "Copper", "#C87D55", "13800"],
+            ["PLA Silk", "Pink", "#F7A8BB", "13201"],
+            ["PLA Silk", "Candy Red", "#D02727", "13200"],
+            ["PLA Silk", "Candy Green", "#018814", "13500"],
+            ["PLA Silk", "Blue", "#008BDA", "13600"],
+            ["PLA Silk+", "White", "#FBFBFB", "13105"],
+            ["PLA Silk+", "Silver", "#C5CBCA", "13106"],
+            ["PLA Silk+", "Champagne", "#F3CFB2", "13402"],
+            ["PLA Silk+", "Gold", "#E5B458", "13401"],
+            ["PLA Silk+", "Rose Gold", "#E5A59A", "13202"],
+            ["PLA Silk+", "Pink", "#F398B2", "13203"],
+            ["PLA Silk+", "Candy Red", "#C9242B", "13204"],
+            ["PLA Silk+", "Mint", "#7AD1BB", "13501"],
+            ["PLA Silk+", "Candy Green", "#169B49", "13502"],
+            ["PLA Silk+", "Blue", "#1472C4", "13601"],
+            ["PLA Silk Multi", "Neon City", "Mehrfarbig", "13900"],
+            ["PLA Silk Multi", "South Beach", "Mehrfarbig", "13901"],
+            ["PLA Silk Multi", "Midnight Blaze", "Mehrfarbig", "13902"],
+            ["PLA Silk Multi", "Aurora Purple", "Mehrfarbig", "13903"],
+            ["PLA Silk Multi", "Dawn Radiance", "Mehrfarbig", "13904"],
+            ["PLA Silk Multi", "Velvet Eclipse", "Mehrfarbig", "13905"],
+            ["PLA Gradient", "Arctic Whisper", "Mehrfarbig", "10900"],
+            ["PLA Gradient", "Solar Breeze", "Mehrfarbig", "10901"],
+            ["PLA Gradient", "Ocean to Meadow", "Mehrfarbig", "10902"],
+            ["PLA Gradient", "Cotton Candy", "Mehrfarbig", "10903"],
+            ["PLA Gradient", "Dusk Glare", "Mehrfarbig", "10904"],
+            ["PLA Metal", "Iridium Gold", "#B39B84", "13400"],
+            ["PLA Metal", "Copper Brown", "#AA6443", "13800"],
+            ["PLA Metal", "Oxide Green", "#1D7C6A", "13500"],
+            ["PLA Metal", "Cobalt Blue", "#39699E", "13600"],
+            ["PLA Metal", "Iron Gray", "#43403D", "13100"],
+            ["PLA Sparkle", "Alpine Green", "#3F5443", "13501"],
+            ["PLA Sparkle", "Slate Gray", "#8E9089", "13102"],
+            ["PLA Sparkle", "Royal Purple", "#483D8B", "13700"],
+            ["PLA Sparkle", "Crimson Red", "#792B36", "13200"],
+            ["PLA Sparkle", "Onyx Black", "#2D2B28", "13101"],
+            ["PLA Sparkle", "Classic Gold", "#CEA629", "13401"],
+            ["PLA Galaxy", "Nebulae", "#424379", "13701"],
+            ["PLA Galaxy", "Purple", "#594177", "13702"],
+            ["PLA Galaxy", "Green", "#3B665E", "13502"],
+            ["PLA Galaxy", "Brown", "#684A43", "13801"],
+            ["PLA Marble", "White Marble", "#F7F3F0", "13103"],
+            ["PLA Marble", "Red Granite", "#AD4E38", "13201"],
+            ["PLA Wood", "Classic Birch", "#F3CFAF", "13802"],
+            ["PLA Wood", "White Oak", "#D6B28D", "13803"],
+            ["PLA Wood", "Clay Brown", "#996A4E", "13804"],
+            ["PLA Wood", "Ochre Yellow", "#C88A3B", "13403"],
+            ["PLA Wood", "Rosewood", "#6E352C", "13805"],
+            ["PLA Wood", "Black Walnut", "#4A3224", "13806"],
+            ["PLA Translucent", "Ice", "#EBF5F8", "13107"],
+            ["PLA Translucent", "Teal", "#4DB6AC", "13503"],
+            ["PLA Translucent", "Blue", "#4FC3F7", "13602"],
+            ["PLA Translucent", "Purple", "#B39DDB", "13703"],
+            ["PLA Translucent", "Red", "#E57373", "13205"],
+            ["PLA Translucent", "Orange", "#FFB74D", "13301"],
+            ["PLA Glow", "Glow Green", "#A1FFAC", "15500"],
+            ["PLA Glow", "Glow Yellow", "#F8FF80", "15400"],
+            ["PLA Glow", "Glow Pink", "#F17BBF", "15200"],
+            ["PLA Glow", "Glow Orange", "#FF9D5B", "15300"],
+            ["PLA Glow", "Glow Blue", "#7ACBF6", "15600"],
+            ["PLA Aero", "White", "#F4F4F2", "14100"],
+            ["PLA Aero", "Gray", "#8C8F91", "14101"],
+            ["PLA Palette", "Cyan", "#0099E6", "16600"],
+            ["PLA Palette", "Magenta", "#E6007E", "16200"],
+            ["PLA Palette", "Yellow", "#FFD500", "16400"],
+            ["PLA Palette", "Black", "#1A1A1A", "16101"],
+            ["PLA Palette", "White", "#FFFFFF", "16100"],
+            ["PLA CMYK Litho", "Cyan", "#0086D6", "10601"],
+            ["PLA CMYK Litho", "Magenta", "#EC008C", "10202"],
+            ["PLA CMYK Litho", "Yellow", "#F4EE2A", "10400"],
+            ["PLA CMYK Litho", "Jade White", "#FFFFFF", "10100"],
+            ["PLA-CF", "Black", "#252627", "14100"],
+            ["PLA-CF", "Lava Gray", "#5A5D6B", "14101"],
+            ["PLA-CF", "Matcha Green", "#5C7C54", "14500"],
+            ["PLA-CF", "Jeans Blue", "#385978", "14600"],
+            ["PLA-CF", "Royal Blue", "#233C67", "14601"],
+            ["PLA-CF", "Burgundy Red", "#732C35", "14200"],
+            ["PLA-CF", "Iris Purple", "#544368", "14700"],
+            ["PETG Basic", "White", "#FFFFFF", "30100"],
+            ["PETG Basic", "Gray", "#8E9089", "30102"],
+            ["PETG Basic", "Black", "#000000", "30101"],
+            ["PETG Basic", "Red", "#C82828", "30200"],
+            ["PETG Basic", "Orange", "#FF6A13", "30300"],
+            ["PETG Basic", "Yellow", "#F4D015", "30400"],
+            ["PETG Basic", "Lime Green", "#BCE000", "30501"],
+            ["PETG Basic", "Dark Green", "#18683A", "30500"],
+            ["PETG Basic", "Lake Blue", "#0095D9", "30601"],
+            ["PETG Basic", "Blue", "#1446A8", "30600"],
+            ["PETG Basic", "Purple", "#6A3FAB", "30700"],
+            ["PETG HF", "White", "#FFFFFF", "33100"],
+            ["PETG HF", "Cream", "#F9DFB9", "33401"],
+            ["PETG HF", "Gray", "#ADB1B2", "33102"],
+            ["PETG HF", "Dark Gray", "#515151", "33103"],
+            ["PETG HF", "Black", "#000000", "33101"],
+            ["PETG HF", "Red", "#BC0906", "33200"],
+            ["PETG HF", "Orange", "#F75403", "33300"],
+            ["PETG HF", "Yellow", "#FFD00B", "33400"],
+            ["PETG HF", "Lime Green", "#6EE53C", "33501"],
+            ["PETG HF", "Green", "#00AE42", "33500"],
+            ["PETG HF", "Forest Green", "#39541A", "33502"],
+            ["PETG HF", "Lake Blue", "#1F79E5", "33601"],
+            ["PETG HF", "Blue", "#002E96", "33600"],
+            ["PETG HF", "Peanut Brown", "#875718", "33800"],
+            ["PETG Matte", "Ivory White", "#F6F5F0", "34100"],
+            ["PETG Matte", "Ash Gray", "#9A9D9E", "34102"],
+            ["PETG Matte", "Charcoal", "#1D1E20", "34101"],
+            ["PETG Matte", "Terracotta", "#B85A3A", "34800"],
+            ["PETG Matte", "Sage Green", "#778F78", "34500"],
+            ["PETG Matte", "Slate Blue", "#4A6A8A", "34600"],
+            ["PETG Translucent", "Clear", "#F2F6F8", "32101"],
+            ["PETG Translucent", "Light Gray", "#C5CBCA", "32100"],
+            ["PETG Translucent", "Olive", "#748C45", "32500"],
+            ["PETG Translucent", "Teal", "#008E8B", "32501"],
+            ["PETG Translucent", "Light Blue", "#61B2E4", "32600"],
+            ["PETG Translucent", "Purple", "#9668B8", "32700"],
+            ["PETG Translucent", "Pink", "#F48FB1", "32200"],
+            ["PETG Translucent", "Orange", "#FF7F32", "32300"],
+            ["PETG Translucent", "Brown", "#B85A2B", "32800"],
+            ["PETG-CF", "Black", "#1E1F21", "31100"],
+            ["PETG-CF", "Titan Gray", "#5E6266", "31101"],
+            ["PETG-CF", "Brick Red", "#BA332E", "31200"],
+            ["PETG-CF", "Malachite Green", "#276249", "31500"],
+            ["PETG-CF", "Indigo Blue", "#28466E", "31600"],
+            ["PETG-CF", "Violet Purple", "#4F3B68", "31700"],
+            ["ABS Basic", "White", "#FFFFFF", "40100"],
+            ["ABS Basic", "Bambu Green", "#00AE42", "40500"],
+            ["ABS Basic", "Black", "#000000", "40101"],
+            ["ABS Basic", "Silver", "#87969A", "40102"],
+            ["ABS Basic", "Blue", "#0A2CA5", "40600"],
+            ["ABS Basic", "Red", "#D32941", "40200"],
+            ["ABS Basic", "Orange", "#FF6A13", "40300"],
+            ["ABS Basic", "Olive", "#789D4A", "40501"],
+            ["ABS Basic", "Tangerine Yellow", "#FFC72C", "40400"],
+            ["ABS Basic", "Azure", "#489FDF", "40601"],
+            ["ABS Basic", "Navy Blue", "#0C2340", "40602"],
+            ["ABS Basic", "Mint", "#95D600", "40502"],
+            ["ABS Basic", "Beige", "#DFD1A7", "40201"],
+            ["ABS Basic", "Purple", "#AF1685", "40700"],
+            ["ABS Basic", "Lavender", "#8873B8", "40701"],
+            ["ABS-GF", "White", "#F4F5F2", "41100"],
+            ["ABS-GF", "Gray", "#83878B", "41102"],
+            ["ABS-GF", "Black", "#1D1E20", "41101"],
+            ["ABS-GF", "Red", "#B5282B", "41200"],
+            ["ABS-GF", "Orange", "#E56322", "41300"],
+            ["ABS-GF", "Yellow", "#E6BB1E", "41400"],
+            ["ABS-GF", "Green", "#287E48", "41500"],
+            ["ABS-GF", "Blue", "#22528E", "41600"],
+            ["ASA Basic", "White", "#FFFFFF", "45100"],
+            ["ASA Basic", "Gray", "#8A8D8F", "45102"],
+            ["ASA Basic", "Black", "#000000", "45101"],
+            ["ASA Basic", "Red", "#C82828", "45200"],
+            ["ASA Basic", "Green", "#009B48", "45500"],
+            ["ASA Basic", "Blue", "#0055A5", "45600"],
+            ["ASA Aero", "White", "#F4F4FB", "46100"],
+            ["ASA-CF", "Black", "#181C1E", "47100"],
+            ["TPU for AMS", "White", "#FFFFFF", "53100"],
+            ["TPU for AMS", "Gray", "#BABDBF", "53102"],
+            ["TPU for AMS", "Black", "#000000", "53101"],
+            ["TPU for AMS", "Red", "#C82828", "53200"],
+            ["TPU for AMS", "Yellow", "#F4D015", "53400"],
+            ["TPU for AMS", "Neon Green", "#5CE62E", "53500"],
+            ["TPU for AMS", "Blue", "#0066CC", "53600"],
+            ["TPU 95A HF", "White", "#FFFFFF", "50100"],
+            ["TPU 95A HF", "Gray", "#8E9089", "50102"],
+            ["TPU 95A HF", "Black", "#000000", "50101"],
+            ["TPU 95A HF", "Red", "#C82828", "50200"],
+            ["TPU 95A HF", "Yellow", "#F4D015", "50400"],
+            ["TPU 95A HF", "Blue", "#0066CC", "50600"],
+            ["TPU 90A", "White", "#FFFFFF", "51100"],
+            ["TPU 90A", "Black", "#000000", "51101"],
+            ["TPU 90A", "Frozen", "#DDF0F7", "51600"],
+            ["TPU 90A", "Blaze", "#FF5722", "51300"],
+            ["TPU 85A", "White", "#FFFFFF", "52100"],
+            ["TPU 85A", "Black", "#000000", "52101"],
+            ["TPU 85A", "Flesh", "#F3C6B6", "52200"],
+            ["TPU 85A", "Neon Orange", "#FF5F1F", "52300"],
+            ["TPU 75A", "Black", "#121212", "54100"],
+            ["PC Basic", "Clear Black", "#2B2D2F", "60101"],
+            ["PC Basic", "Transparent", "#EEF4F7", "60100"],
+            ["PC Basic", "White", "#FFFFFF", "60102"],
+            ["PC FR", "White", "#F7F7F5", "61100"],
+            ["PC FR", "Gray", "#85888A", "61102"],
+            ["PC FR", "Black", "#1A1A1A", "61101"],
+            ["PET-CF", "Black", "#1D1E20", "70100"],
+            ["PAHT-CF", "Black", "#181C1E", "71100"],
+            ["PA6-CF", "Black", "#1A1B1D", "72100"],
+            ["PA6-GF", "White", "#F2F3FB", "73100"],
+            ["PA6-GF", "Gray", "#86898C", "73102"],
+            ["PA6-GF", "Black", "#1D1E20", "73101"],
+            ["PPA-CF", "Black", "#18191B", "74100"],
+            ["PPS-CF", "Black", "#161719", "75100"],
+            ["Support for PLA", "White", "#F7F7F5", "90100"],
+            ["Support PLA/PETG", "Natural", "#F3EFE6", "91100"],
+            ["Support for ABS", "White", "#F5F5F2", "92100"],
+            ["Support PA/PET", "Green", "#78BB84", "93500"],
+            ["PVA Support", "Clear", "#F4ECD8", "94100"],
+            ["BVOH Support", "Natural", "#F5EFE2", "95100"]
+        ];
+
+        let currentTab = 'all';
+        let ownedSet = new Set(JSON.parse(localStorage.getItem('bambuOwnedFilaments') || '[]'));
+
+        // Dark Mode initialisieren
+        if (localStorage.getItem('bambuDarkMode') === 'true') {
+            document.body.classList.add('dark');
+            document.getElementById('themeToggle').textContent = '☀️ Light Mode';
+        }
+
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle('dark');
+            localStorage.setItem('bambuDarkMode', isDark);
+            document.getElementById('themeToggle').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+        }
+
+        function setTab(tab) {
+            currentTab = tab;
+            document.getElementById('tabAll').classList.toggle('active', tab === 'all');
+            document.getElementById('tabStock').classList.toggle('active', tab === 'stock');
+            filterFilaments();
+        }
+
+        function getItemId(item) {
+            return `${item[0]}|${item[1]}|${item[3]}`;
+        }
+
+        function toggleStock(id) {
+            if (ownedSet.has(id)) {
+                ownedSet.delete(id);
+            } else {
+                ownedSet.add(id);
+            }
+            localStorage.setItem('bambuOwnedFilaments', JSON.stringify([...ownedSet]));
+            updateCounts();
+            filterFilaments();
+        }
+
+        function updateCounts() {
+            document.getElementById('countAll').textContent = rawData.length;
+            document.getElementById('countStock').textContent = ownedSet.size;
+        }
+
+        const typeSelect = document.getElementById("typeFilter");
+        Object.keys(specsMap).forEach(type => {
+            const option = document.createElement("option");
+            option.value = type;
+            option.textContent = type;
+            typeSelect.appendChild(option);
+        });
+
+        function render(list) {
+            const container = document.getElementById("results");
+            container.innerHTML = "";
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="empty-state">${currentTab === 'stock' ? 'Noch keine Filamente in deinem Bestand markiert.' : 'Keine passenden Filamente gefunden.'}</div>`;
+                return;
+            }
+            
+            list.forEach(item => {
+                const [type, color, hex, sku] = item;
+                const spec = specsMap[type];
+                const id = getItemId(item);
+                const isOwned = ownedSet.has(id);
+                
+                const isMulti = hex === "Mehrfarbig";
+                const swatchStyle = isMulti ? `class="swatch multi-swatch"` : `class="swatch" style="background-color: ${hex};"`;
+                const amsBadge = spec.ams 
+                    ? `<span class="badge ams-ok">✓ AMS OK</span>` 
+                    : `<span class="badge ams-no">✕ KEIN AMS</span>`;
+                const hardBadge = spec.hard 
+                    ? `<span class="badge hardened">⚠ Gehärtete Düse</span>` 
+                    : ``;
+
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `
+                    <div ${swatchStyle}></div>
+                    <div class="info">
+                        <div class="card-header">
+                            <div>
+                                <div class="title">${type} – ${color}</div>
+                                <div class="sub">SKU: ${sku} | Farbwert: ${hex}</div>
+                            </div>
+                            <button class="stock-btn ${isOwned ? 'owned' : ''}" onclick="toggleStock('${id.replace(/'/g, "\'")}')">
+                                ${isOwned ? '✓ Im Bestand' : '+ Bestand'}
+                            </button>
+                        </div>
+                        <div class="specs">
+                            <strong>Düse:</strong> ${spec.nozzle}<br>
+                            <strong>Druckbett:</strong> ${spec.bed}<br>
+                            <strong>Trocknen:</strong> ${spec.dry}
+                        </div>
+                        ${amsBadge}${hardBadge}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterFilaments() {
+            const query = document.getElementById("searchInput").value.toLowerCase();
+            const selectedType = document.getElementById("typeFilter").value;
+            
+            const filtered = rawData.filter(item => {
+                const [type, color, hex, sku] = item;
+                const id = getItemId(item);
+                if (currentTab === 'stock' && !ownedSet.has(id)) return false;
+                const matchesType = selectedType === "" || type === selectedType;
+                const matchesText = type.toLowerCase().includes(query) || 
+                                    color.toLowerCase().includes(query) || 
+                                    sku.includes(query);
+                return matchesType && matchesText;
+            });
+            render(filtered);
+        }
+
+        updateCounts();
+        render(rawData);
+    </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js"));}</script></body>
+</html>
