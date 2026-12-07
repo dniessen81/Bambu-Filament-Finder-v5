@@ -206,6 +206,17 @@
             color: var(--sub-text);
             font-size: 15px;
         }
+        .reset-btn {
+    background: #fde8e8;
+    color: #d93025;
+    border-color: #d93025;
+}
+
+body.dark .reset-btn {
+    background: #3b1818;
+    color: #f87171;
+    border-color: #f87171;
+}
     </style>
 </head>
 <body>
@@ -216,7 +227,15 @@
                 <img src="bambu_icon_512.png" alt="Bambu Lab Icon" style="width: 32px; height: 32px; border-radius: 8px; object-fit: cover;">
                 <h1>Bambu Lab Filamente</h1>
             </div>
-            <button class="icon-btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+           <div style="display:flex; gap:8px;">
+    <button class="icon-btn reset-btn" onclick="resetStock()">
+        🗑 Bestand
+    </button>
+
+    <button class="icon-btn" id="themeToggle" onclick="toggleTheme()">
+        🌙 Dark Mode
+    </button>
+</div>
         </div>
         <div class="tabs">
             <button class="tab-btn active" id="tabAll" onclick="setTab('all')">Alle (<span id="countAll">241</span>)</button>
@@ -602,6 +621,32 @@
                 ownedSet.add(id);
             }
             localStorage.setItem('bambuOwnedFilaments', JSON.stringify([...ownedSet]));
+            function resetStock() {
+
+    const confirmReset = confirm(
+        "Soll der komplette Bestand gelöscht werden?\n\nDiese Aktion kann nicht rückgängig gemacht werden."
+    );
+
+    if (!confirmReset) return;
+
+    const safetyCode = prompt(
+        "Bitte zur Bestätigung RESET eingeben:"
+    );
+
+    if (safetyCode !== "RESET") {
+        alert("Löschen abgebrochen.");
+        return;
+    }
+
+    ownedSet.clear();
+
+    localStorage.removeItem("bambuOwnedFilaments");
+
+    updateCounts();
+    filterFilaments();
+
+    alert("Bestand erfolgreich gelöscht.");
+}
             updateCounts();
             filterFilaments();
         }
