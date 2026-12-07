@@ -1,4 +1,4 @@
-const CACHE = "bambu-v2.2";
+const CACHE = "bambu-v2.3";
 
 const FILES = [
   "./",
