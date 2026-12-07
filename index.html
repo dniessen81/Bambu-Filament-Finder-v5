@@ -615,13 +615,18 @@ body.dark .reset-btn {
         }
 
         function toggleStock(id) {
-            if (ownedSet.has(id)) {
-                ownedSet.delete(id);
-            } else {
-                ownedSet.add(id);
-            }
-            localStorage.setItem('bambuOwnedFilaments', JSON.stringify([...ownedSet]));
-            function resetStock() {
+    if (ownedSet.has(id)) {
+        ownedSet.delete(id);
+    } else {
+        ownedSet.add(id);
+    }
+
+    localStorage.setItem('bambuOwnedFilaments', JSON.stringify([...ownedSet]));
+    updateCounts();
+    filterFilaments();
+}
+
+function resetStock() {
 
     const confirmReset = confirm(
         "Soll der komplette Bestand gelöscht werden?\n\nDiese Aktion kann nicht rückgängig gemacht werden."
@@ -647,9 +652,6 @@ body.dark .reset-btn {
 
     alert("Bestand erfolgreich gelöscht.");
 }
-            updateCounts();
-            filterFilaments();
-        }
 
         function updateCounts() {
             document.getElementById('countAll').textContent = rawData.length;
