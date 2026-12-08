@@ -596,7 +596,7 @@ body.dark .reset-btn {
         ];
 
         let currentTab = 'all';
-        let ownedSet = new Set(JSON.parse(localStorage.getItem('bambuOwnedFilaments') || '[]'));
+        let stockData = JSON.parse(localStorage.getItem('bambuStockData') || '{}');
 
         // Dark Mode initialisieren
         if (localStorage.getItem('bambuDarkMode') === 'true') {
@@ -622,13 +622,48 @@ body.dark .reset-btn {
         }
 
         function toggleStock(id) {
-    if (ownedSet.has(id)) {
-        ownedSet.delete(id);
-    } else {
-        ownedSet.add(id);
+
+    if (!stockData[id]) {
+        stockData[id] = 1;
     }
 
-    localStorage.setItem('bambuOwnedFilaments', JSON.stringify([...ownedSet]));
+    localStorage.setItem(
+        'bambuStockData',
+        JSON.stringify(stockData)
+    );
+
+    updateCounts();
+    filterFilaments();
+}
+
+function increaseStock(id) {
+
+    stockData[id] = (stockData[id] || 1) + 1;
+
+    localStorage.setItem(
+        'bambuStockData',
+        JSON.stringify(stockData)
+    );
+
+    updateCounts();
+    filterFilaments();
+}
+
+function decreaseStock(id) {
+
+    if (!stockData[id]) return;
+
+    stockData[id]--;
+
+    if (stockData[id] <= 0) {
+        delete stockData[id];
+    }
+
+    localStorage.setItem(
+        'bambuStockData',
+        JSON.stringify(stockData)
+    );
+
     updateCounts();
     filterFilaments();
 }
@@ -650,9 +685,9 @@ function resetStock() {
         return;
     }
 
-    ownedSet.clear();
+    stockData = {};
 
-    localStorage.removeItem("bambuOwnedFilaments");
+    localStorage.removeItem("bambuStockData");
 
     updateCounts();
     filterFilaments();
@@ -661,9 +696,12 @@ function resetStock() {
 }
 
         function updateCounts() {
-            document.getElementById('countAll').textContent = rawData.length;
-            document.getElementById('countStock').textContent = ownedSet.size;
-        }
+
+    document.getElementById('countAll').textContent = rawData.length;
+
+    document.getElementById('countStock').textContent =
+        Object.keys(stockData).length;
+}
 
         const typeSelect = document.getElementById("typeFilter");
         Object.keys(specsMap).forEach(type => {
@@ -686,7 +724,8 @@ function resetStock() {
                 const [type, color, hex, sku] = item;
                 const spec = specsMap[type];
                 const id = getItemId(item);
-                const isOwned = ownedSet.has(id);
+                const quantity = stockData[id] || 0;
+                const isOwned = quantity > 0;
                 
                 const isMulti = hex === "Mehrfarbig";
                 const swatchStyle = isMulti ? `class="swatch multi-swatch"` : `class="swatch" style="background-color: ${hex};"`;
@@ -707,9 +746,48 @@ function resetStock() {
                                 <div class="title">${type} – ${color}</div>
                                 <div class="sub">SKU: ${sku} | Farbwert: ${hex}</div>
                             </div>
-                            <button class="stock-btn ${isOwned ? 'owned' : ''}" onclick="toggleStock('${id.replace(/'/g, "\'")}')">
-                                ${isOwned ? '✓ Im Bestand' : '+ Bestand'}
-                            </button>
+                            <div>
+
+<button class="stock-btn ${isOwned ? 'owned' : ''}"
+onclick="toggleStock('${id.replace(/'/g, "\\'")}')">
+
+${isOwned ? '✓ Im Bestand' : '+ Bestand'}
+
+</button>
+
+${isOwned ? `
+
+<div style="
+margin-top:8px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+">
+
+<button class="stock-btn"
+onclick="decreaseStock('${id.replace(/'/g, "\\'")}')">
+-
+</button>
+
+<span style="
+min-width:25px;
+text-align:center;
+font-weight:bold;
+">
+${quantity}
+</span>
+
+<button class="stock-btn"
+onclick="increaseStock('${id.replace(/'/g, "\\'")}')">
++
+</button>
+
+</div>
+
+` : ''}
+
+</div>
                         </div>
                         <div class="specs">
                             <strong>Düse:</strong> ${spec.nozzle}<br>
@@ -730,7 +808,7 @@ function resetStock() {
             const filtered = rawData.filter(item => {
                 const [type, color, hex, sku] = item;
                 const id = getItemId(item);
-                if (currentTab === 'stock' && !ownedSet.has(id)) return false;
+                if (currentTab === 'stock' && !stockData[id]) return false;
                 const matchesType = selectedType === "" || type === selectedType;
                 const matchesText = type.toLowerCase().includes(query) || 
                                     color.toLowerCase().includes(query) || 
