@@ -700,7 +700,8 @@ function resetStock() {
     document.getElementById('countAll').textContent = rawData.length;
 
     document.getElementById('countStock').textContent =
-        Object.keys(stockData).length;
+    Object.values(stockData)
+        .reduce((sum, qty) => sum + qty, 0);
 }
 
         const typeSelect = document.getElementById("typeFilter");
